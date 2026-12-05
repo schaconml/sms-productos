@@ -8,9 +8,11 @@ Stack: PHP 8+ • Slim 4 • Eloquent • Composer • phpdotenv.
 
 ```bat
 cd sms-productos
-C:\xampp\php\composer.bat install --no-interaction
-C:\xampp\php\composer.bat dump-autoload
+composer install --no-interaction
+composer dump-autoload
 ```
+
+> Si `composer` no está en el PATH, usa `C:\xampp\php\composer.bat`.
 
 Importar `database/schema.sql` (crea `db_restaurante_productos` con `categorias`, `productos` y semillas: Entradas/Bebidas/Platos fuertes/Postres + 3 productos).
 
@@ -26,8 +28,10 @@ AUTH_DB_DATABASE=db_restaurante_auth
 ## Encendido
 
 ```bat
-C:\xampp\php\php.exe -S 127.0.0.1:8003 -t public
+php -S 127.0.0.1:8003 -t public
 ```
+
+> Si `php` no está en el PATH, usa `C:\xampp\php\php.exe`.
 
 Todas las rutas exigen `Authorization: Bearer <token>` (token de `sms-auth :8001`).
 
