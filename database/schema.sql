@@ -33,8 +33,13 @@ VALUES
 ('Postres', 'Productos dulces', NOW(), NOW())
 ON DUPLICATE KEY UPDATE nombre = VALUES(nombre);
 
+-- Semillas idempotentes: no duplican si el setup se ejecuta dos veces
 INSERT INTO productos (nombre, descripcion, precio, disponible, categoria_id, created_at, updated_at)
-VALUES
-('Hamburguesa Especial', 'Hamburguesa con queso y tocineta', 28000, TRUE, 3, NOW(), NOW()),
-('Limonada Natural', 'Bebida natural de limon', 8000, TRUE, 2, NOW(), NOW()),
-('Cheesecake', 'Postre de queso', 12000, TRUE, 4, NOW(), NOW());
+SELECT 'Hamburguesa Especial', 'Hamburguesa con queso y tocineta', 28000, TRUE, 3, NOW(), NOW() FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM productos WHERE nombre = 'Hamburguesa Especial');
+INSERT INTO productos (nombre, descripcion, precio, disponible, categoria_id, created_at, updated_at)
+SELECT 'Limonada Natural', 'Bebida natural de limon', 8000, TRUE, 2, NOW(), NOW() FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM productos WHERE nombre = 'Limonada Natural');
+INSERT INTO productos (nombre, descripcion, precio, disponible, categoria_id, created_at, updated_at)
+SELECT 'Cheesecake', 'Postre de queso', 12000, TRUE, 4, NOW(), NOW() FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM productos WHERE nombre = 'Cheesecake');
